@@ -1,0 +1,55 @@
+# Change Implementation Steps
+
+1. Update the Ubuntu 24.04 server packages and install the required build dependencies:
+
+   * `apt install git golang-go build-essential make gcc`
+
+2. Download Nagflux from the official source repository and build it:
+
+   * `https://github.com/ConSol-Monitoring/nagflux.git`
+
+3. Install the Nagflux binary and configure Nagflux as a `systemd` service.
+
+4. Configure Nagflux to collect Nagios performance data and forward it to InfluxDB.
+
+5. Enable performance-data processing in Nagios and configure the host and service performance-data files.
+
+6. Create and configure the required directories and permissions for Nagflux performance-data processing.
+
+7. Install and enable Docker and Docker Compose:
+
+   * `apt install docker.io`
+   * `systemctl enable docker`
+   * `systemctl start docker`
+   * `apt install docker-compose-v2`
+
+8. Deploy InfluxDB, Grafana, and Grafana Image Renderer using Docker Compose:
+
+   * Configure the InfluxDB 2.9.1 service with the required port, organization, bucket, authentication settings, and persistent volumes.
+   * Configure the Grafana 12.4.0 service with the required port, persistent storage, authentication/access settings, reverse-proxy configuration, and image-rendering settings.
+   * Configure the Grafana Image Renderer service and integrate it with Grafana.
+   * Configure a common Docker bridge network to enable communication between InfluxDB, Grafana, and Grafana Image Renderer.
+
+9. Configure the required filesystem permissions for Grafana and InfluxDB persistent storage.
+
+10. Configure Grafana connectivity to InfluxDB and the Grafana Image Renderer service.
+
+11. Configure Grafana access using the required server URL and reverse-proxy settings.
+
+12. Restart the required services and containers to apply the configuration changes.
+
+13. Validate the status of Nagflux, Nagios performance-data processing, InfluxDB, Grafana, Grafana Image Renderer, and the associated Docker containers.
+
+14. Verify that Nagios monitoring performance data is successfully forwarded by Nagflux, stored in InfluxDB, and available for visualization in Grafana.
+
+15. Install PHP 8.4 and all required PHP modules/extensions on the Ubuntu 24.04 server.
+
+16. Update the web server and application configuration to use PHP 8.4 instead of PHP 5.6.
+
+17. Restart the required services and validate application functionality with PHP 8.4.
+
+18. Enable the Thruk Config Tool/Configuration Manager and disable Centreon and its associated database service.
+
+19. Restart the Apache web server and verify that all web applications and monitoring interfaces are functioning as expected.
+
+20. Perform final validation and confirm that all required services, containers, monitoring components, and web interfaces are running and responsive.
